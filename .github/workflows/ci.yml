@@ -230,6 +230,12 @@ jobs:
           SOROBAN_SECRET_KEY: ${{ secrets.SOROBAN_SECRET_KEY }}
         run: bash scripts/deploy_testnet.sh
 
+      - name: Upload deploy log artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: deploy-log
+          path: deploy_testnet.log
+
       - name: Post contract ID to job summary
         run: |
           CONTRACT_ID=$(grep "^Contract ID:" deploy_testnet.log | cut -d' ' -f3)
